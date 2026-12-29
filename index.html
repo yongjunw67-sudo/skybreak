@@ -1186,6 +1186,11 @@ button:active{scale:.98}
 #boss #shieldLoss{background:#e6fcff}
 #boss #hull,#boss #shield{position:relative}
 
+.simrow{display:grid;grid-template-columns:2.5em repeat(3,1fr);align-items:center;gap:5px;margin:8px 0;font-size:13px;color:#b6cedf}
+#panel .simrow button.btn{font-size:clamp(11px,3.1vw,14px);min-width:0;padding:7px 1px;min-height:37px;letter-spacing:0}
+#panel .simrow button[aria-pressed=true]{color:#ffbe83;border-color:#ffa15a;background:#ff92301a}
+#stage #boss .meter:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,transparent 22%,#fff5db 22% calc(22% + 2px),transparent calc(22% + 2px) 50%,#fff5db 50% calc(50% + 2px),transparent calc(50% + 2px))}
+
 #panel[data-popup=help]{width:min(94vw,548px);padding:clamp(16px,3vh,24px);max-height:96%;scrollbar-width:thin}
 #panel[data-popup=help] h2{margin:0 0 16px;font-size:23px}
 .chapters,.lessonActions{display:flex;gap:8px}
@@ -1351,7 +1356,7 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
     <button id="enterBase" type="button" data-dismiss autofocus><span>进入基地</span><i data-i="dash"></i></button>
   </div>
 </dialog>
-<script>skyBoot.start("engine.js?v=1d4b061e226e",9529445)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
+<script>skyBoot.start("engine.js?v=d4b35da8a6b1",9534407)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
