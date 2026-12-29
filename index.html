@@ -952,8 +952,8 @@ html:not(.still) #launch .playicon{animation:readyPulse 2.6s ease-in-out infinit
 @media(orientation:landscape) and (max-height:540px){.lens{left:auto;right:max(12px,env(safe-area-inset-right));transform:none}.lens div{flex-direction:column}.lens small{display:none}.lens button{width:68px;height:39px}.unitTitle small{display:none}}
 @media(orientation:portrait){.gantry i{left:-1%}.gantry i+i{left:auto;right:-1%}}
 /* Offline type, shared across the lobby, equipment, dialogs and combat HUD. */
-@font-face{font-family:Flight;src:url(art/fonts/latin.woff?v=dda38af3fdd3) format('woff');font-weight:200 800;font-display:swap;unicode-range:U+0021-007E}
-@font-face{font-family:FlightHan;src:url(art/fonts/han.woff?v=35c4fc68bdcb) format('woff');font-weight:100 900;font-display:swap}
+@font-face{font-family:Flight;src:url(art/fonts/latin.woff?v=633cb3d669da) format('woff');font-weight:200 800;font-display:swap;unicode-range:U+0021-007E}
+@font-face{font-family:FlightHan;src:url(art/fonts/han.woff?v=560eb5b12ab2) format('woff');font-weight:100 900;font-display:swap}
 :root{--ui:Flight,FlightHan,"PingFang SC","Microsoft YaHei",sans-serif;--fire:#ffa450;--frost:#99e6fc;--rule:#badcf331;--edge:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);font-weight:540;font-synthesis:none}
 body,body *,button:before,button:after{font-family:var(--ui)!important}
 body{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
@@ -1245,6 +1245,52 @@ button:active{scale:.98}
  .lessonActions{margin:6px 0}
  .fieldNotes summary{padding-top:6px;font-size:13px}
 }
+
+.tapEcho{position:fixed;z-index:2147483600;pointer-events:none!important;user-select:none;width:72px;height:72px;transform:translate(-50%,-50%);color:#83e8ff;animation:tapLife .34s ease-out both;display:grid;place-items:center;contain:layout style;mix-blend-mode:screen}
+.tapEcho.coreEcho{width:98px;height:98px;color:#ffe1a3}
+.tapEcho.hudEcho{width:46px;height:46px;color:#ffda97;animation-duration:.23s}
+.tapEcho i,.tapEcho span,.tapEcho:before,.tapEcho:after{position:absolute;display:block;box-sizing:border-box;pointer-events:none}
+.tapEcho i{inset:12%;border:1.6px solid currentColor;border-radius:50%;box-shadow:0 0 8px currentColor,inset 0 0 7px currentColor;animation:tapBloom .31s cubic-bezier(.12,.66,.3,1) both}
+.tapEcho span{inset:0;background:repeating-conic-gradient(from -20deg,currentColor 0 26deg,transparent 26deg 90deg);-webkit-mask:radial-gradient(closest-side,transparent 92%,black 93%);mask:radial-gradient(closest-side,transparent 92%,black 93%);animation:tapOrbit .32s ease-out both}
+.tapEcho:before,.tapEcho:after{content:"";background:linear-gradient(90deg,transparent,currentColor,#fff,currentColor,transparent);height:2px;width:82%;animation:tapGlint .23s ease-out both}
+.tapEcho:after{width:22%;rotate:90deg}
+.tapEcho.hudEcho span{display:none}
+@keyframes tapBloom{from{transform:scale(.12)}to{transform:scale(1)}}
+@keyframes tapOrbit{from{transform:rotate(-42deg) scale(.47)}to{transform:rotate(19deg) scale(1)}}
+@keyframes tapGlint{0%{transform:scaleX(.1)}42%{opacity:.92}100%{transform:scaleX(1.12);opacity:0}}
+@keyframes tapLife{0%,24%{opacity:.95}100%{opacity:0}}
+#home footer #themeKey{gap:9px;color:#f0dec8;min-width:40px;justify-content:center;letter-spacing:.055em}
+#home footer .eq{display:flex;align-items:center;justify-content:center;gap:2px;width:21px;height:20px}
+#home footer .eq i{display:block;flex:none;width:2.5px;height:14px;border-radius:1px;background:#ffb46b;transform:scaleY(.24)}
+#home footer #themeKey[aria-pressed=true] .eq i{animation:eqLevel .83s ease-in-out infinite alternate}
+#home footer #themeKey[aria-pressed=true] .eq i:nth-child(2){animation-delay:-.45s;height:18px}
+#home footer #themeKey[aria-pressed=true] .eq i:nth-child(3){animation-delay:-.92s;height:21px}
+#home footer #themeKey[aria-pressed=true] .eq i:nth-child(4){animation-delay:-1.23s;height:17px}
+#home footer #themeKey[aria-pressed=true] .eq i:nth-child(5){animation-delay:-.26s;height:11px}
+#home footer #themeKey[aria-pressed=false] .eq{position:relative}
+#home footer #themeKey[aria-pressed=false] .eq:after{content:"";position:absolute;inset:2px 4px 2px 6px;background:#c0cfdf;clip-path:polygon(0 0,100% 50%,0 100%)}
+#home footer #themeKey[aria-pressed=false] .eq i{display:none}
+#home footer #themeKey[aria-pressed=false]{color:#afbac7}
+@keyframes eqLevel{0%{transform:scaleY(.23)}35%{transform:scaleY(.85)}65%{transform:scaleY(.46)}100%{transform:scaleY(.98)}}
+#home footer{gap:clamp(5px,1.65vw,20px)}
+#home footer>b:nth-of-type(2){transform:scaleX(-1)}
+#panel[data-popup=settings] .fader input{height:40px}
+@media(max-width:420px){
+ #home footer #themeKey{gap:5px}
+ #home footer{gap:5px}
+}
+@media(max-width:375px){
+ #home footer #themeKey .themeName{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #home footer #themeKey .eq i{animation:none!important;transform:scaleY(.65)}
+}
+html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
+
+@media(orientation:portrait){
+ .mobile #panel[data-popup=settings] .mixDone{display:flex;justify-content:flex-end}
+ .mobile #panel[data-popup=settings] .mixDone button{min-width:104px;min-height:42px;padding:8px 18px}
+}
 </style>
 <div id="world" hidden><div id="sky"></div><div id="canvas"></div><div id="glass"></div></div>
 <section id="home">
@@ -1261,7 +1307,7 @@ button:active{scale:.98}
 <div class="modes"><button data-act="campaign">战役模式</button><button data-act="endless">无尽模式</button></div>
 <button id="launch" data-act="play"><i class="launchEmblem" aria-hidden="true"><svg viewBox="0 0 54 54" fill="currentColor"><path d="M27 3 47 44 27 33 7 44Z M27 15 19 34 27 28 35 34Z" fill-rule="evenodd"/><path d="M14 44 27 37 40 44 27 42Z"/><path d="M23 46 27 45 31 46 27 52Z"/></svg></i><span><strong>开始出击</strong><small id="loadout"></small></span><svg viewBox="0 0 38 24" fill="currentColor" aria-hidden="true"><path opacity=".34" d="M0 1h7l9 11-9 11H0l9-11Z"/><path opacity=".64" d="M11 1h7l9 11-9 11h-7l9-11Z"/><path d="M22 1h7l9 11-9 11h-7l9-11Z"/></svg></button>
 <nav><button data-act="hangar"><i data-i="box"></i>整备机库</button><button data-act="records"><i data-i="medal"></i>行动档案</button><button data-act="help" title="行动手册"><i data-i="book"></i>新手指南</button></nav></div></main>
-<footer><button data-act="notice"><i data-i="notice"></i>游戏公告</button><b></b><span><i data-i="medal"></i>个人最佳 <mark id="best">0</mark></span></footer></section>
+<footer><button data-act="notice"><i data-i="notice"></i>游戏公告</button><b></b><button data-act="theme" id="themeKey" type="button" aria-label="大厅音乐 · 风暴前夜" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="themeName">风暴前夜</span></button><b></b><span><i data-i="medal"></i>个人最佳 <mark id="best">0</mark></span></footer></section>
 <section id="hud" hidden>
 <div id="stats"><div><strong id="profile"></strong><span id="hp"></span></div><div class="meter"><b id="life"></b></div><div class="meter xp"><b id="xp"></b></div><div id="chips"></div></div>
 <div id="stage"><div id="wave"></div><div class="meter"><b id="progress"></b></div><div id="boss" hidden><div class="enemyTitle"><span id="foeName"></span><span id="cast"></span></div><div class="meter"><b id="hull"></b></div><div class="shieldBar"><i id="shield"></i></div></div><div id="score"></div></div>
@@ -1298,7 +1344,7 @@ button:active{scale:.98}
     <button id="enterBase" type="button" data-dismiss autofocus><span>进入基地</span><i data-i="dash"></i></button>
   </div>
 </dialog>
-<script>skyBoot.start("engine.js?v=66b86e36000b",9521974)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
+<script>skyBoot.start("engine.js?v=f0e27fc95844",9524171)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
