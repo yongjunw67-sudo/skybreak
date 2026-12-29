@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 439 106" role="img" aria-label="天穹断层">
+ <defs>
+  <linearGradient id="alloy" x1="0" x2=".1" y1="0" y2="1" gradientUnits="objectBoundingBox">
+   <stop stop-color="#fff"/><stop offset=".48" stop-color="#f6fbff"/><stop offset="1" stop-color="#b6c8d6"/>
+  </linearGradient>
+  <linearGradient id="heat" x1="0" x2="1" y1=".8" y2="0"><stop stop-color="#ff480e"/><stop offset="1" stop-color="#ffb846"/></linearGradient>
+  <g id="letters" fill-rule="evenodd">
+   <path d="M8 10H96L89 24H62L60 40H100L94 54H62L95 95H70L48 65L22 96H-3L37 54H0L7 40H41L43 24H10Z"/>
+   <g transform="translate(104)">
+    <path d="M37 3H57L62 11H99V32H83V23H17V32H1V11H42Z M28 26H47L25 45H3Z M54 26H74L97 45H77Z"/>
+    <path d="M12 48H90L86 70H28L27 74H93L88 98H57L51 88H72L73 84H6L11 61H69L70 58H7Z"/>
+   </g>
+   <g transform="translate(208)">
+    <path d="M2 9H16V80H56L50 94H2Z M30 5H43V33H57V45H44L57 58V76L43 61V77H30V60L19 73V55L28 45H19V33H30Z M18 12H26L29 30H20Z M48 12H57L54 30H45Z"/>
+    <path d="M59 12L99 4L95 20L74 24V37H102L97 51H92V97H77V51H74V72L67 97H52L59 71Z"/>
+   </g>
+   <g transform="translate(315)">
+    <path d="M4 9H99V38H21V68L14 96H-3L4 65Z M21 21V27H82V21Z M27 43H95L91 54H27Z M24 59H101L96 71H59L47 83L78 81L73 74H90L102 97H84L82 93L22 97V86L39 71H24Z"/>
+   </g>
+  </g>
+ </defs>
+ <g transform="translate(21 1) skewX(-10)">
+  <use href="#letters" y="3" fill="#475569"/>
+  <use href="#letters" fill="url(#alloy)"/>
+  <path d="M-3 96L22 96L48 65L37 54Z M92 40H111L96 54H78Z" fill="url(#heat)"/>
+ </g>
+</svg>
