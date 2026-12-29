@@ -41,7 +41,7 @@ document.documentElement.classList.toggle('mobile',document.documentElement.hasA
 @media(prefers-reduced-motion:reduce){
  .bootSight:before,.bootSight:after,.bootSight i,#bootTrack:after{animation:none}#bootFill{transition:none}
 }
-</style><link rel="preload" as="image" href="art/arrival.webp" fetchpriority="high"></head>
+</style><link rel="preload" as="image" href="art/arrival.webp" fetchpriority="high"><link rel="preload" as="image" href="art/citadel.webp" fetchpriority="low"></head>
 <body>
 <div id="startup">
  <div class="bootArt" aria-hidden="true"><span class="bootSight"><i></i></span></div>
@@ -1336,6 +1336,62 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
  .mobile #panel[data-popup=settings] .mixDone{display:flex;justify-content:flex-end}
  .mobile #panel[data-popup=settings] .mixDone button{min-width:104px;min-height:42px;padding:8px 18px}
 }
+
+/* Reactor ready and live skill cut-in */
+#control #ult.ready{
+ color:white;--c:var(--beam);isolation:isolate;
+ background:radial-gradient(circle at 50% 84%,color-mix(in srgb,var(--beam) 59%,#05101c),#061323 81%) padding-box,
+ linear-gradient(138deg,#fff,var(--beam) 42%,#fff 74%,var(--beam)) border-box;
+ box-shadow:0 0 0 2px #071325,0 0 19px var(--beam);
+}
+#control #ult.ready:before,#control #ult.ready:after{
+ content:"";position:absolute;inset:-10px;border:2px solid var(--beam);border-radius:50%;pointer-events:none;
+}
+#control #ult.ready:before{border-left-color:transparent;border-right-color:transparent;animation:armed 2s linear infinite}
+#control #ult.ready:after{inset:-6px;animation:charged 1.5s ease-out infinite}
+#control #ult.ready small{text-shadow:0 1px 4px black,0 0 7px var(--beam)}
+@keyframes armed{to{transform:rotate(360deg)}}
+@keyframes charged{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.42)}}
+@media(prefers-reduced-motion:reduce){#control #ult.ready:before,#control #ult.ready:after{animation:none}}
+/* The hangar opens onto the ruined city. Keep overhead light readable
+   behind the dark side of the armour, with a shared still sky plate. */
+#walkaround .gantry,#world.casting:before{
+ content:"";position:absolute;inset:0;opacity:1;filter:none;
+ background:linear-gradient(180deg,#0309138f,transparent 28%,#080d1726 62%,#030916e8 91%),
+ linear-gradient(100deg,#03101e94,#21191214 63%,#070e19a1),
+ #0a111c url(art/citadel.webp) 47% center / cover no-repeat;
+}
+#walkaround .gantry i{opacity:.31}
+#walkaround .gantry:after{opacity:.34}
+#walkaround .unitTitle{text-shadow:0 2px 6px #000,0 0 22px #07111c}
+#world.casting:before{
+ background-image:linear-gradient(0deg,#020714ac,transparent 70%,#07132866),radial-gradient(ellipse at 52% 45%,transparent 13%,#031022a1 82%),url(art/citadel.webp);
+ background-position:49% 43%;
+}
+#world.casting #sky,#world.casting #glass{visibility:hidden}
+#hud.casting>:not(#cinematic):not(#topbuttons){visibility:hidden}
+#hud.casting #topbuttons{z-index:3}
+#cinematic{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:#fff;
+ background:linear-gradient(180deg,#02050c 0 4%,#02061155 4.1%,transparent 22%,transparent 59%,#020713bf 87%,#030712 96%)}
+#cinematic:after{content:"";position:absolute;inset:0;background:white;opacity:var(--flash)}
+#cinematic button{position:absolute;left:max(4%,var(--ml,0px));top:max(4.5%,var(--mt,0px));font-size:14px;min-height:44px;
+ display:flex;align-items:center;gap:6px;color:#fff;pointer-events:auto;text-shadow:0 0 4px #000;padding:0 9px;background:none}
+.reelType{position:absolute;left:9%;bottom:17%;transform-origin:left center;white-space:nowrap;line-height:1;text-shadow:none}
+.reelType:before{content:"";position:absolute;inset:19% -36% 16% -125%;transform:skewX(-28deg);
+ background:linear-gradient(90deg,#040914 48%,#050918e6 70%,#04101caa 82%,transparent);border-left:4px solid var(--beam)}
+.reelType>div,.reelType strong,.reelType small{position:relative;display:flex;align-items:center;transform:skew(-12deg)}
+.reelType>div{gap:10px;font:bold clamp(12px,3.2vmin,20px)/1.1 Arial,sans-serif;letter-spacing:.14em}
+#pilotMark{background:var(--beam);color:#020c14;padding:.34em .75em;font-weight:900}
+.reelType i{width:14vmin;height:2px;background:linear-gradient(90deg,var(--beam),transparent)}
+#artName{font-size:clamp(36px,16.7vmin,118px);line-height:1.2;letter-spacing:-.065em;
+ font-weight:1000;-webkit-text-stroke:.027em currentColor;text-shadow:0 .04em #42657a,0 .08em #08111d,0 0 .32em #0008}
+#artName:after{content:"";position:absolute;left:-26%;bottom:0;width:142%;height:3px;background:linear-gradient(90deg,var(--beam),white 50%,transparent)}
+#artCode{padding-top:.66em;font:900 clamp(11px,3.4vmin,22px)/1 Arial,sans-serif;letter-spacing:.3em;color:var(--beam);text-shadow:0 2px 5px #000}
+#reelTrack{position:absolute;left:0;bottom:4%;width:100%;height:2px;background:var(--beam);box-shadow:0 0 12px var(--beam);transform-origin:left}
+@media(min-aspect-ratio:1/1){
+ .reelType{left:8%;bottom:19%}
+ #artName{font-size:clamp(39px,min(10vw,18vh),130px)}
+}
 </style>
 <div id="world" hidden><div id="sky"></div><div id="canvas"></div><div id="glass"></div></div>
 <section id="home">
@@ -1354,6 +1410,12 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
 <nav><button data-act="hangar"><i data-i="box"></i>整备机库</button><button data-act="records"><i data-i="medal"></i>行动档案</button><button data-act="help" title="行动手册"><i data-i="book"></i>新手指南</button></nav></div></main>
 <footer><button data-act="notice"><i data-i="notice"></i>游戏公告</button><b></b><button data-act="theme" id="themeKey" type="button" aria-label="大厅音乐 · 风暴前夜" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="themeName">风暴前夜</span></button><b></b><span><i data-i="medal"></i>个人最佳 <mark id="best">0</mark></span></footer></section>
 <section id="hud" hidden>
+<div id="cinematic" hidden>
+ <div class="reelType"><div><span id="pilotMark"></span><i></i></div>
+ <strong id="artName"></strong><small id="artCode"></small></div>
+ <button type="button" data-act="skipCast" aria-label="跳过大招动画">跳过 <svg width="17" height="14" viewBox="0 0 17 14" fill="currentColor"><path d="M0 1L7 7 0 13ZM7 1L14 7 7 13ZM15 1H17V13H15Z"/></svg></button>
+ <div id="reelTrack"></div>
+</div>
 <div id="stats"><div><strong id="profile"></strong><span id="hp"></span></div><div class="meter"><b id="life"></b></div><div class="meter xp"><b id="xp"></b></div><div id="chips"></div></div>
 <div id="stage"><div id="wave"></div><div class="meter"><b id="progress"></b></div><div id="boss" hidden><div class="enemyTitle"><span id="foeName"></span><span id="cast"></span></div><div class="meter"><i id="hullLoss" aria-hidden="true"></i><b id="hull"></b></div><div class="shieldBar"><i id="shieldLoss" aria-hidden="true"></i><i id="shield"></i></div></div><div id="score"></div></div>
 <div id="topbuttons"><button data-act="sound" aria-label="声音"></button><button data-act="pause" aria-label="暂停"><i data-i="pause"></i></button></div>
@@ -1389,7 +1451,7 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
     <button id="enterBase" type="button" data-dismiss autofocus><span>进入基地</span><i data-i="dash"></i></button>
   </div>
 </dialog>
-<script>skyBoot.start("engine.js?v=333d2be10029",9580658)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
+<script>skyBoot.start("engine.js?v=4fd196126dbb",9753053)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
