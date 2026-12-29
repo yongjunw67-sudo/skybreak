@@ -1364,34 +1364,29 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
 #walkaround .gantry i{opacity:.31}
 #walkaround .gantry:after{opacity:.34}
 #walkaround .unitTitle{text-shadow:0 2px 6px #000,0 0 22px #07111c}
-#world.casting:before{
- background-image:linear-gradient(0deg,#020714ac,transparent 70%,#07132866),radial-gradient(ellipse at 52% 45%,transparent 13%,#031022a1 82%),url(art/citadel.webp);
- background-position:49% 43%;
-}
 #world.casting #sky,#world.casting #glass{visibility:hidden}
 #hud.casting>:not(#cinematic):not(#topbuttons){visibility:hidden}
 #hud.casting #topbuttons{z-index:3}
-#cinematic{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:#fff;
- background:linear-gradient(180deg,#02050c 0 4%,#02061155 4.1%,transparent 22%,transparent 59%,#020713bf 87%,#030712 96%)}
+#cinematic{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:#fff}
 #cinematic:after{content:"";position:absolute;inset:0;background:white;opacity:var(--flash)}
 #cinematic button{position:absolute;left:max(4%,var(--ml,0px));top:max(4.5%,var(--mt,0px));font-size:14px;min-height:44px;
  display:flex;align-items:center;gap:6px;color:#fff;pointer-events:auto;text-shadow:0 0 4px #000;padding:0 9px;background:none}
-.reelType{position:absolute;left:9%;bottom:17%;transform-origin:left center;white-space:nowrap;line-height:1;text-shadow:none}
-.reelType:before{content:"";position:absolute;inset:19% -36% 16% -125%;transform:skewX(-28deg);
- background:linear-gradient(90deg,#040914 48%,#050918e6 70%,#04101caa 82%,transparent);border-left:4px solid var(--beam)}
-.reelType>div,.reelType strong,.reelType small{position:relative;display:flex;align-items:center;transform:skew(-12deg)}
-.reelType>div{gap:10px;font:bold clamp(12px,3.2vmin,20px)/1.1 Arial,sans-serif;letter-spacing:.14em}
-#pilotMark{background:var(--beam);color:#020c14;padding:.34em .75em;font-weight:900}
-.reelType i{width:14vmin;height:2px;background:linear-gradient(90deg,var(--beam),transparent)}
-#artName{font-size:clamp(36px,16.7vmin,118px);line-height:1.2;letter-spacing:-.065em;
- font-weight:1000;-webkit-text-stroke:.027em currentColor;text-shadow:0 .04em #42657a,0 .08em #08111d,0 0 .32em #0008}
-#artName:after{content:"";position:absolute;left:-26%;bottom:0;width:142%;height:3px;background:linear-gradient(90deg,var(--beam),white 50%,transparent)}
-#artCode{padding-top:.66em;font:900 clamp(11px,3.4vmin,22px)/1 Arial,sans-serif;letter-spacing:.3em;color:var(--beam);text-shadow:0 2px 5px #000}
-#reelTrack{position:absolute;left:0;bottom:4%;width:100%;height:2px;background:var(--beam);box-shadow:0 0 12px var(--beam);transform-origin:left}
-@media(min-aspect-ratio:1/1){
- .reelType{left:8%;bottom:19%}
- #artName{font-size:clamp(39px,min(10vw,18vh),130px)}
+#world.casting:before{
+ background-image:linear-gradient(172deg,#06091645,#03081066 36%,#03060dee 85%),linear-gradient(85deg,#020613b0,transparent 72%),url(art/citadel.webp);
+ background-position:56% 40%;
 }
+#cinematic{
+ background:linear-gradient(to bottom,#020408 4%,#02040877 4.1%,transparent 17%,transparent 66%,#02050dbb 92%,#020408 96%);
+}
+.reelType{position:absolute;left:8%;bottom:13%;white-space:nowrap;line-height:1;text-shadow:0 2px 12px #020611}
+.reelType>div{display:flex;align-items:center;gap:10px;font:600 clamp(10px,2.6vmin,15px)/1.5 Arial,sans-serif;letter-spacing:.12em;color:#e1eaf0}
+.reelType i{height:1px;width:13vmin;background:linear-gradient(90deg,var(--beam),transparent)}
+#artName{display:block;font-size:clamp(34px,10vmin,76px);line-height:1.37;font-weight:850;letter-spacing:.075em;
+ background:linear-gradient(#fff 29%,#e5f0f3 60%,#8298b0 87%);background-clip:text;-webkit-background-clip:text;color:transparent;
+ transform:skewX(-8deg);text-shadow:none;filter:drop-shadow(0 2px 3px #01050e)}
+#artCode{font:700 clamp(9px,2.3vmin,16px)/1.5 Arial,sans-serif;letter-spacing:.31em;color:var(--beam)}
+#reelTrack{position:absolute;left:0;bottom:4%;width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--beam));transform-origin:left}
+@media(min-aspect-ratio:1/1){.reelType{left:7%;bottom:16%}}
 </style>
 <div id="world" hidden><div id="sky"></div><div id="canvas"></div><div id="glass"></div></div>
 <section id="home">
@@ -1451,7 +1446,7 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
     <button id="enterBase" type="button" data-dismiss autofocus><span>进入基地</span><i data-i="dash"></i></button>
   </div>
 </dialog>
-<script>skyBoot.start("engine.js?v=4fd196126dbb",9753053)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
+<script>skyBoot.start("engine.js?v=14efacc847bd",9839028)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
