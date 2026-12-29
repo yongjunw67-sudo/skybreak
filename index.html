@@ -1216,6 +1216,14 @@ html:has(#nl-badge-frame,script[data-nf-variant="public"]) #modal #panel{max-hei
  html.mobile:has(#nl-badge-frame,script[data-nf-variant="public"]) #hud #picks{bottom:calc(var(--mb) + 21px)}
 }
 
+/* Five touch targets within the safe area of a narrow phone. */
+@media (orientation:portrait){
+ #walkaround .lens button{width:clamp(49px,18vw,102px)}
+}
+@media (orientation:landscape) and (max-height:540px){
+ #walkaround .lens button{height:min(39px,14dvh)}
+}
+
 #panel[data-popup=help]{width:min(94vw,548px);padding:clamp(16px,3vh,24px);max-height:96%;scrollbar-width:thin}
 #panel[data-popup=help] h2{margin:0 0 16px;font-size:23px}
 .chapters,.lessonActions{display:flex;gap:8px}
@@ -1360,7 +1368,7 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
  <div id="turntable"></div>
  <div class="unitTitle"><span id="showType"></span><h2 id="showName"></h2><small id="showGun"></small></div>
  <button data-act="exitView" aria-label="退出鉴赏" class="exitView" autofocus>×</button>
- <div class="lens"><small>左右拖动旋转</small><div><button data-act="front">全身</button><button data-act="focus">特写</button><button data-act="rear">背部</button><button data-act="trial">试射</button></div></div>
+ <div class="lens"><small>左右拖动旋转</small><div><button data-act="front">全身</button><button data-act="focus">特写</button><button data-act="core">内构</button><button data-act="rear">背部</button><button data-act="trial">试射</button></div></div>
 </dialog>
 <dialog id="announcement" aria-labelledby="noticeLabel noticeTitle" aria-describedby="noticeMessage credit">
   <div class="noticeHead">
@@ -1381,7 +1389,7 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
     <button id="enterBase" type="button" data-dismiss autofocus><span>进入基地</span><i data-i="dash"></i></button>
   </div>
 </dialog>
-<script>skyBoot.start("engine.js?v=32f7ced747c4",9566096)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
+<script>skyBoot.start("engine.js?v=8e4f5cd7e7da",9576778)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
