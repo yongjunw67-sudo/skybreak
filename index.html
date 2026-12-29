@@ -41,7 +41,7 @@ document.documentElement.classList.toggle('mobile',document.documentElement.hasA
 @media(prefers-reduced-motion:reduce){
  .bootSight:before,.bootSight:after,.bootSight i,#bootTrack:after{animation:none}#bootFill{transition:none}
 }
-</style><link rel="preload" as="image" href="art/arrival.webp" fetchpriority="high"><link rel="preload" as="image" href="art/rift.webp"><link rel="preload" as="image" crossorigin="anonymous" href="art/carrier.webp"><link rel="preload" as="image" crossorigin="anonymous" href="art/burst.webp"><link rel="preload" as="image" href="art/citadel.webp" fetchpriority="low"></head>
+</style><link rel="preload" as="image" href="art/arrival.webp" fetchpriority="high"><link rel="preload" as="image" href="art/spire.webp"><link rel="preload" as="image" crossorigin="anonymous" href="art/carrier.webp"><link rel="preload" as="image" crossorigin="anonymous" href="art/burst.webp"><link rel="preload" as="image" href="art/citadel.webp" fetchpriority="low"></head>
 <body>
 <div id="startup">
  <div class="bootArt" aria-hidden="true"><span class="bootSight"><i></i></span></div>
@@ -180,7 +180,7 @@ mark{color:var(--a);background:none}.btn{padding:12px 18px;background:#1d3f62;bo
 #toast,#tip,#banner{position:absolute;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;text-shadow:0 2px 5px #021026;white-space:nowrap}
 #toast,#tip{bottom:7%;background:#02142cdc;padding:10px 18px;line-height:1.6;border-left:3px solid var(--c);font-size:14px}
 #toast{z-index:9}
-#sky{background:center 35% /cover url(art/rift.webp);inset:-2%;transition:filter 1.4s}#sky.sector1{background-image:url(art/sky.webp)}#sky.sector2{background-image:url(art/sky2.webp)}
+#sky{background:57% 17% /cover url(art/spire.webp);inset:-2%;transition:filter 1.4s}#sky.sector1{background-image:url(art/sky.webp)}#sky.sector2{background-image:url(art/sky2.webp)}
 #glass{box-shadow:inset 0 0 10vmin #07255385;background:linear-gradient(180deg,#00163699,transparent 21%,transparent 79%,#00133466)}
 #hud{font-weight:bold;text-shadow:0 2px 5px #031630;font-size:clamp(14px,1.3vw,22px)}
 #stats,#stage,#topbuttons{position:absolute;top:3.5%}
@@ -1402,21 +1402,21 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
 #glass{background:linear-gradient(#02091694,transparent 23%,transparent 75%,#01061596);
  box-shadow:inset 0 0 15vmin #01071591}
 #hud.casting #topbuttons{z-index:5}
-#cinematic .reelType{left:7%;bottom:21%;transform-origin:left center}
-#cinematic #pilotMark{color:white;background:#060d16;border-left:4px solid var(--beam);padding:.23em .61em;
- font-weight:900;font-size:clamp(11px,2.92vmin,22px)}
-#cinematic #artName{font-size:clamp(42px,14.4vmin,115px);font-weight:1000;line-height:1.2;
- letter-spacing:-.046em;transform:skewX(-13deg);color:#fff;-webkit-text-stroke:.025em #fff;
- text-shadow:.049em .045em 0 #020615,.082em .081em 0 var(--beam),.106em .115em 0 #050a16;
- filter:none;background:none}
-#cinematic #artCode{display:inline-block;margin-top:.75em;padding:.18em .49em;
- background:var(--beam);color:#050915;font-size:clamp(10px,2.81vmin,20px);font-weight:900;
- letter-spacing:.19em;transform:skewX(-10deg);text-shadow:none}
-#cinematic #reelTrack{bottom:2%;height:2px}
-@media(min-aspect-ratio:1/1){
- #cinematic .reelType{left:6.4%;bottom:16%}
- #cinematic #artName{font-size:clamp(46px,13.9vmin,120px)}
-}
+#cinematic{background:linear-gradient(to bottom,#020309 4%,#02071177 4.1%,transparent 19%,transparent 71%,#030711ad 92%,#020309 96%)}
+#cinematic .reelType{left:7%;bottom:13%;line-height:1.06;transform-origin:left bottom;
+ padding-left:3.4vmin;border-left:.62vmin solid var(--beam);text-shadow:0 .18em .6em #030811}
+#cinematic #pilotMark{font:700 clamp(11px,2.74vmin,20px) Arial,sans-serif;letter-spacing:.19em}
+#cinematic #artName{font-size:clamp(33px,10vmin,83px);font-weight:950;line-height:1.32;
+ letter-spacing:.063em;transform:skewX(-9deg);-webkit-text-stroke:.02em #eef6ff;
+ background:linear-gradient(#fff 33%,#d4dee8 72%,#93acbb);background-clip:text;filter:drop-shadow(0 2px 2px #01050f)}
+#cinematic #artCode{color:var(--beam);font-weight:700;letter-spacing:.34em}
+#cinematic #reelTrack{bottom:4%;height:1px}
+#world.casting:not(.inField):before{
+ background-image:radial-gradient(ellipse at 51% 39%,#0b152d17,#020713cd 72%,#01050c 99%),
+ linear-gradient(112deg,#061424c4,#060b1508 62%,#090e1b42),url(art/citadel.webp)}
+#sky.sector0{filter:brightness(.86) saturate(.96)}
+#world:not(.casting) #glass{background:linear-gradient(#04111c75,transparent 21%,transparent 72%,#020916bf);
+ box-shadow:inset 0 0 14vmin #000c1d88}
 </style>
 <div id="world" hidden><div id="sky"></div><div id="canvas"></div><div id="glass"></div></div>
 <section id="home">
@@ -1435,7 +1435,6 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
 <nav><button data-act="hangar"><i data-i="box"></i>整备机库</button><button data-act="records"><i data-i="medal"></i>行动档案</button><button data-act="help" title="行动手册"><i data-i="book"></i>新手指南</button></nav></div></main>
 <footer><button data-act="notice"><i data-i="notice"></i>游戏公告</button><b></b><button data-act="theme" id="themeKey" type="button" aria-label="大厅音乐 · 风暴前夜" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="themeName">风暴前夜</span></button><b></b><span><i data-i="medal"></i>个人最佳 <mark id="best">0</mark></span></footer></section>
 <section id="hud" hidden>
-<img hidden id="splashAtlas" src="art/breaker.webp" fetchpriority="low" alt="">
   <div id="cinematic" hidden>
    <canvas id="inkFX" aria-hidden="true"></canvas>
  <div class="reelType"><div><span id="pilotMark"></span><i></i></div>
@@ -1478,7 +1477,7 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
     <button id="enterBase" type="button" data-dismiss autofocus><span>进入基地</span><i data-i="dash"></i></button>
   </div>
 </dialog>
-<script>skyBoot.start("engine.js?v=1872012f0499",9853409)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
+<script>skyBoot.start("engine.js?v=29afad93c4e3",9895666)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
