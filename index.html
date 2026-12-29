@@ -41,7 +41,7 @@ document.documentElement.classList.toggle('mobile',document.documentElement.hasA
 @media(prefers-reduced-motion:reduce){
  .bootSight:before,.bootSight:after,.bootSight i,#bootTrack:after{animation:none}#bootFill{transition:none}
 }
-</style><link rel="preload" as="image" href="art/arrival.webp" fetchpriority="high"><link rel="preload" as="image" href="art/citadel.webp" fetchpriority="low"></head>
+</style><link rel="preload" as="image" href="art/arrival.webp" fetchpriority="high"><link rel="preload" as="image" href="art/rift.webp"><link rel="preload" as="image" href="art/citadel.webp" fetchpriority="low"></head>
 <body>
 <div id="startup">
  <div class="bootArt" aria-hidden="true"><span class="bootSight"><i></i></span></div>
@@ -1387,6 +1387,36 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
 #artCode{font:700 clamp(9px,2.3vmin,16px)/1.5 Arial,sans-serif;letter-spacing:.31em;color:var(--beam)}
 #reelTrack{position:absolute;left:0;bottom:4%;width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--beam));transform-origin:left}
 @media(min-aspect-ratio:1/1){.reelType{left:7%;bottom:16%}}
+
+/* Hand-inked panels follow the same clock as the rig, including pause. */
+#inkFX{position:absolute;inset:0;width:100%;height:100%}
+#cinematic{background:linear-gradient(to bottom,#030409 2%,#02040866 2.1%,transparent 14%,transparent 79%,#01030966 95%,#010309 98%)}
+#cinematic:after{display:none}
+#world.casting.inField #sky{visibility:visible}
+#world.casting.inField:before{display:none}
+#world.casting:not(.inField):before{
+ background-image:linear-gradient(115deg,#010b1d9e,transparent 44%,#010817ac),
+ radial-gradient(ellipse at 50% 38%,transparent 10%,#01071197 66%,#010511 87%),url(art/citadel.webp);
+}
+#world{background:radial-gradient(ellipse at 50% 24%,#cc773c,#493234 41%,#0c1628 84%)}
+#glass{background:linear-gradient(#02091694,transparent 23%,transparent 75%,#01061596);
+ box-shadow:inset 0 0 15vmin #01071591}
+#hud.casting #topbuttons{z-index:5}
+#cinematic .reelType{left:7%;bottom:21%;transform-origin:left center}
+#cinematic #pilotMark{color:white;background:#060d16;border-left:4px solid var(--beam);padding:.23em .61em;
+ font-weight:900;font-size:clamp(11px,2.92vmin,22px)}
+#cinematic #artName{font-size:clamp(42px,14.4vmin,115px);font-weight:1000;line-height:1.2;
+ letter-spacing:-.046em;transform:skewX(-13deg);color:#fff;-webkit-text-stroke:.025em #fff;
+ text-shadow:.049em .045em 0 #020615,.082em .081em 0 var(--beam),.106em .115em 0 #050a16;
+ filter:none;background:none}
+#cinematic #artCode{display:inline-block;margin-top:.75em;padding:.18em .49em;
+ background:var(--beam);color:#050915;font-size:clamp(10px,2.81vmin,20px);font-weight:900;
+ letter-spacing:.19em;transform:skewX(-10deg);text-shadow:none}
+#cinematic #reelTrack{bottom:2%;height:2px}
+@media(min-aspect-ratio:1/1){
+ #cinematic .reelType{left:6.4%;bottom:16%}
+ #cinematic #artName{font-size:clamp(46px,13.9vmin,120px)}
+}
 </style>
 <div id="world" hidden><div id="sky"></div><div id="canvas"></div><div id="glass"></div></div>
 <section id="home">
@@ -1405,7 +1435,9 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
 <nav><button data-act="hangar"><i data-i="box"></i>整备机库</button><button data-act="records"><i data-i="medal"></i>行动档案</button><button data-act="help" title="行动手册"><i data-i="book"></i>新手指南</button></nav></div></main>
 <footer><button data-act="notice"><i data-i="notice"></i>游戏公告</button><b></b><button data-act="theme" id="themeKey" type="button" aria-label="大厅音乐 · 风暴前夜" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="themeName">风暴前夜</span></button><b></b><span><i data-i="medal"></i>个人最佳 <mark id="best">0</mark></span></footer></section>
 <section id="hud" hidden>
-<div id="cinematic" hidden>
+<img hidden id="splashAtlas" src="art/breaker.webp" fetchpriority="low" alt="">
+  <div id="cinematic" hidden>
+   <canvas id="inkFX" aria-hidden="true"></canvas>
  <div class="reelType"><div><span id="pilotMark"></span><i></i></div>
  <strong id="artName"></strong><small id="artCode"></small></div>
  <button type="button" data-act="skipCast" aria-label="跳过大招动画">跳过 <svg width="17" height="14" viewBox="0 0 17 14" fill="currentColor"><path d="M0 1L7 7 0 13ZM7 1L14 7 7 13ZM15 1H17V13H15Z"/></svg></button>
@@ -1446,7 +1478,7 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
     <button id="enterBase" type="button" data-dismiss autofocus><span>进入基地</span><i data-i="dash"></i></button>
   </div>
 </dialog>
-<script>skyBoot.start("engine.js?v=14efacc847bd",9839028)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
+<script>skyBoot.start("engine.js?v=966f5dce478d",9850568)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
