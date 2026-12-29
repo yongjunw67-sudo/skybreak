@@ -1191,6 +1191,31 @@ button:active{scale:.98}
 #panel .simrow button[aria-pressed=true]{color:#ffbe83;border-color:#ffa15a;background:#ff92301a}
 #stage #boss .meter:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,transparent 22%,#fff5db 22% calc(22% + 2px),transparent calc(22% + 2px) 50%,#fff5db 50% calc(50% + 2px),transparent calc(50% + 2px))}
 
+/* Reserve the lower corner only on hosts that insert a floating badge.
+   The banner and its links keep their own full hit area. */
+html:has(#nl-badge-frame,script[data-nf-variant="public"]) {
+ --site-inset: max(65px,env(safe-area-inset-bottom,0px));
+}
+html.mobile:has(#nl-badge-frame,script[data-nf-variant="public"]) #hud{
+ --base:calc(var(--site-inset) + 21px)
+}
+html:not(.mobile):has(#nl-badge-frame,script[data-nf-variant="public"]) #hud #control{bottom:max(9%,91px)}
+html:has(#nl-badge-frame,script[data-nf-variant="public"]) #modal{
+ padding-bottom:var(--site-inset);grid-template-rows:minmax(0,1fr)
+}
+html:has(#nl-badge-frame,script[data-nf-variant="public"]) #modal #panel{max-height:100%}
+@media (orientation:portrait){
+ html:has(#nl-badge-frame,script[data-nf-variant="public"]) #home{--foot:var(--site-inset)}
+ html:has(#nl-badge-frame,script[data-nf-variant="public"]) #home footer{bottom:var(--foot)}
+}
+@media (orientation:landscape){
+ html:has(#nl-badge-frame,script[data-nf-variant="public"]) #home footer{right:212px}
+ html.mobile:has(#nl-badge-frame,script[data-nf-variant="public"]) #hud #steer{bottom:calc(var(--mb) + 21px)}
+ html.mobile.lefty:has(#nl-badge-frame,script[data-nf-variant="public"]) #hud #steer{bottom:var(--base)}
+ html.mobile.lefty:has(#nl-badge-frame,script[data-nf-variant="public"]) #hud #control{bottom:calc(var(--mb) + 21px)}
+ html.mobile:has(#nl-badge-frame,script[data-nf-variant="public"]) #hud #picks{bottom:calc(var(--mb) + 21px)}
+}
+
 #panel[data-popup=help]{width:min(94vw,548px);padding:clamp(16px,3vh,24px);max-height:96%;scrollbar-width:thin}
 #panel[data-popup=help] h2{margin:0 0 16px;font-size:23px}
 .chapters,.lessonActions{display:flex;gap:8px}
@@ -1356,7 +1381,7 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
     <button id="enterBase" type="button" data-dismiss autofocus><span>进入基地</span><i data-i="dash"></i></button>
   </div>
 </dialog>
-<script>skyBoot.start("engine.js?v=57572083e225",9537568)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
+<script>skyBoot.start("engine.js?v=636893ab7fdc",9549685)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
