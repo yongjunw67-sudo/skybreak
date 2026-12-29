@@ -1179,6 +1179,13 @@ button:active{scale:.98}
 .bestScores>div+div{--tone:#75dcff}
 .bestScores mark{display:block;background:none;color:var(--tone);font:750 clamp(18px,5vw,24px)/1.2 Flight,sans-serif;margin-top:5px;overflow-wrap:anywhere}
 
+#hud #amounts b{top:0;left:0}
+
+#boss .meter,#boss .shieldBar{position:relative}
+#boss #hullLoss,#boss #shieldLoss{position:absolute;inset:0 auto 0 0;background:#ffdf9e;pointer-events:none}
+#boss #shieldLoss{background:#e6fcff}
+#boss #hull,#boss #shield{position:relative}
+
 #panel[data-popup=help]{width:min(94vw,548px);padding:clamp(16px,3vh,24px);max-height:96%;scrollbar-width:thin}
 #panel[data-popup=help] h2{margin:0 0 16px;font-size:23px}
 .chapters,.lessonActions{display:flex;gap:8px}
@@ -1310,7 +1317,7 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
 <footer><button data-act="notice"><i data-i="notice"></i>游戏公告</button><b></b><button data-act="theme" id="themeKey" type="button" aria-label="大厅音乐 · 风暴前夜" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="themeName">风暴前夜</span></button><b></b><span><i data-i="medal"></i>个人最佳 <mark id="best">0</mark></span></footer></section>
 <section id="hud" hidden>
 <div id="stats"><div><strong id="profile"></strong><span id="hp"></span></div><div class="meter"><b id="life"></b></div><div class="meter xp"><b id="xp"></b></div><div id="chips"></div></div>
-<div id="stage"><div id="wave"></div><div class="meter"><b id="progress"></b></div><div id="boss" hidden><div class="enemyTitle"><span id="foeName"></span><span id="cast"></span></div><div class="meter"><b id="hull"></b></div><div class="shieldBar"><i id="shield"></i></div></div><div id="score"></div></div>
+<div id="stage"><div id="wave"></div><div class="meter"><b id="progress"></b></div><div id="boss" hidden><div class="enemyTitle"><span id="foeName"></span><span id="cast"></span></div><div class="meter"><i id="hullLoss" aria-hidden="true"></i><b id="hull"></b></div><div class="shieldBar"><i id="shieldLoss" aria-hidden="true"></i><i id="shield"></i></div></div><div id="score"></div></div>
 <div id="topbuttons"><button data-act="sound" aria-label="声音"></button><button data-act="pause" aria-label="暂停"><i data-i="pause"></i></button></div>
 
 <div id="amounts"></div><div id="picks" hidden><button data-act="pick0"></button><button data-act="pick1"></button><button data-act="pick2"></button></div><div id="gunhud"><strong id="weapon"></strong><small id="info"></small></div><div id="picknotice"></div><div id="combo"></div><div id="banner"></div><div id="route" hidden></div><div id="tip"></div>
@@ -1344,7 +1351,7 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
     <button id="enterBase" type="button" data-dismiss autofocus><span>进入基地</span><i data-i="dash"></i></button>
   </div>
 </dialog>
-<script>skyBoot.start("engine.js?v=f0e27fc95844",9524171)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
+<script>skyBoot.start("engine.js?v=1d4b061e226e",9529445)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
