@@ -1,6 +1,6 @@
 # 天穹断层 · SKYBREAK
 
-[开始游戏](https://playskybreak.netlify.app/) · [旧网址继续游戏](https://yongjunw67-sudo.github.io/skybreak/)
+[开始游戏](https://yongjunw67-sudo.github.io/skybreak/)
 
 一款可在电脑和手机浏览器里玩的机甲射击游戏，由[只意](https://x.com/zy7023613480306)制作。
 
