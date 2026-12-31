@@ -1,83 +1,189 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgZmlsbD0iIzA4MTMyMSIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOSIvPjxwYXRoIGZpbGw9IiNmZTg3MzQiIGQ9Ik0zIDggMTYgMTUgMjEgMjkgMTIgMjNaIE00NSA4IDMyIDE1IDI3IDI5IDM2IDIzWiIvPjxwYXRoIGZpbGw9IiM1MGVjZmYiIGQ9Ik0yNCA1IDMyIDIzIDI0IDQzIDE2IDIzWiIvPjxwYXRoIGZpbGw9IndoaXRlIiBkPSJNMjQgMTIgMjggMjMgMjQgMzMgMjAgMjNaIi8+PC9zdmc+"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#071530"><title>天穹断层 · SKYBREAK</title><script>
 document.documentElement.classList.toggle('mobile',document.documentElement.hasAttribute('data-phone') || matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints>0 && Math.min(screen.width,screen.height)<=1024) || innerWidth<=600)
-</script><style>:root{--arrival:url(art/arrival.webp);--mark:url(art/wordmark.svg?v=1ccefcc17421);background:#050b14}
-#startup{position:fixed;inset:0;z-index:1000;overflow:hidden;color:white;background:#060d17;font:600 15px/1.5 "Microsoft YaHei",sans-serif;text-align:left}
+</script><style>:root{--arrival:url(art/arrival.webp);--mark:url(art/wordmark.svg?v=1ccefcc17421);--forge:url(art/forge.webp);background:#050b14}
+#startup{position:fixed;inset:0;z-index:1000;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 40% 20%,#423329,#070e16 76%);font:600 15px/1.5 "Microsoft YaHei",sans-serif;text-align:left;--margin:max(6.3vw,env(safe-area-inset-left),env(safe-area-inset-right))}
 #startup *{box-sizing:border-box}
-.bootArt{position:absolute;left:50%;top:19%;transform:translate(-50%,-19%);width:max(100vw,177.69vh);aspect-ratio:1672/941;background:var(--arrival) center/cover}
-.bootShade{position:absolute;inset:0;background:linear-gradient(85deg,#040b16f5,#050e1cbb 33%,transparent 62%),linear-gradient(0deg,#040913b3,transparent 52%)}
-.bootSight{position:absolute;left:63.9%;top:26.2%;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #a1f3ff55;border-radius:50%}
-.bootSight:before,.bootSight:after{content:"";border-radius:50%;position:absolute;inset:-6%;animation:bootTurn 9s linear infinite;background:repeating-conic-gradient(#d2f6ffb0 0 1deg,transparent 1deg 6deg);mask:radial-gradient(closest-side,transparent 94%,black 95%);-webkit-mask:radial-gradient(closest-side,transparent 94%,black 95%)}
-.bootSight:after{inset:7%;animation:bootTurn 5s linear infinite reverse;background:repeating-conic-gradient(#84f5ff 0 18deg,transparent 18deg 90deg);mask:radial-gradient(closest-side,transparent 97%,black 98%);-webkit-mask:radial-gradient(closest-side,transparent 97%,black 98%)}
-.bootSight i{position:absolute;inset:49.6% -12%;background:linear-gradient(90deg,transparent,#8aecff,#fff,#8aecff,transparent);box-shadow:0 0 19px #51dfff;animation:bootScan 2.6s ease-in-out infinite}
-@keyframes bootTurn{to{transform:rotate(360deg)}}
-@keyframes bootScan{0%,100%{transform:translateY(-3000%);opacity:0}50%{opacity:1}75%{transform:translateY(3000%);opacity:0}}
-.bootReadout{position:absolute;left:7vw;top:55%;transform:translateY(-50%);width:min(37vw,74vh,560px)}
-.bootMark{aspect-ratio:439/106;width:93%;background:var(--mark) center/contain no-repeat}
-.bootName{display:flex;align-items:center;gap:1em;width:92%;margin-top:.5em;letter-spacing:.55em;font:bold italic clamp(11px,1.4vw,21px)/1 Arial}
-.bootName:before,.bootName:after{content:"";flex:1;height:2px;background:#ff843e}
-.bootStat,.bootTip{display:flex;align-items:center;gap:12px}
-.bootStat{margin-top:clamp(22px,8vh,85px);justify-content:space-between;letter-spacing:.085em;font-size:clamp(13px,1.24vw,19px)}
-#bootPct{font:bold 1.65em/1.15 monospace;color:#ffb370;letter-spacing:0;font-variant-numeric:tabular-nums}
-#bootTrack{position:relative;overflow:hidden;margin:11px 0 19px;height:6px;background:#768a9e4d;transform:skew(-25deg)}
-#bootFill{height:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(92deg,#ff6529,#ffc170 97%,#fff)}
-#bootTrack:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 32%,#ffecd587,transparent 68%);animation:bootSweep 1.35s linear infinite}
-@keyframes bootSweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-.bootTip{font-size:clamp(12px,1.02vw,16px);font-weight:500;line-height:1.6;color:#c7d4e2;align-items:flex-start}
-.bootTip b{flex:none;color:#ffb172}
-#bootRetry:not([hidden]){font-size:16px;background:#ff9b4a;color:#091321;padding:12px 24px;border:0;margin-top:12px}
-#startup.failed #bootTrack:after{display:none}
-@media(orientation:portrait){
- .bootArt{top:0;left:52%;transform:translateX(-64%);width:max(130vw,127vh)}
- .bootShade{background:linear-gradient(0deg,#050b14 18%,#050c18ef 35%,transparent 68%)}
- .bootReadout{top:auto;left:50%;transform:translateX(-50%);bottom:max(11vh,env(safe-area-inset-bottom));width:min(82vw,52vh,460px)}
- .bootMark,.bootName{margin-inline:auto}
- .bootName{font-size:clamp(12px,3vw,18px)}
- .bootStat{margin-top:5vh;font-size:15px}
- .bootTip{font-size:13px}
+/* All anchors share the native 1672 x 941 coordinate system of the plate. */
+.bootArt{position:absolute;width:max(100vw,177.69vh);aspect-ratio:1672/941;left:28%;top:35%;transform:translate(-28%,-35%)}
+.bootScene,.bootShade,.bootWeather{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bootScene{background:var(--forge) center/100% 100% no-repeat;transform-origin:32% 28%;animation:bootCamera 9s cubic-bezier(.22,.65,.32,1) infinite alternate}
+@keyframes bootCamera{from{transform:scale(1)}to{transform:scale(1.065)}}
+.bootShade{background:linear-gradient(270deg,#03091580 0%,transparent 55%),linear-gradient(0deg,#040913 0%,#050b14db 9%,#050b1455 25%,transparent 42%)}
+.bootCore{position:absolute;top:25.9%;left:27.87%;width:9%;aspect-ratio:1;transform:translate(-50%,-50%);opacity:.53;transition:opacity .24s}
+.bootCore:before,.bootCore i{content:"";position:absolute;background:radial-gradient(ellipse closest-side,#fff,#a2fdffcc 8%,#24deff69 33%,transparent);animation:bootPulse 2.4s ease-in-out infinite}
+.bootCore:before{inset:0}
+.bootCore i{inset:48% -61%;animation-delay:-.35s}
+.bootCore i:before{content:"";position:absolute;inset:44% 7%;background:linear-gradient(90deg,transparent,#52dffa80,#fff,#52dffa80,transparent)}
+@keyframes bootPulse{0%,100%{opacity:.62;transform:scale(.74)}50%{opacity:1;transform:scale(1.18)}}
+.bootRift{position:absolute;inset:0 35% 41% 33%;background:radial-gradient(ellipse closest-side,#fff3bb85,#ff933a45 47%,transparent);animation:bootStorm 5.5s ease-in-out infinite}
+@keyframes bootStorm{0%,48%,100%{opacity:.15}25%,74%{opacity:.63}78%{opacity:.32}82%{opacity:1}}
+.falling{position:absolute;top:12%;left:45%;width:1.15%;aspect-ratio:1;animation:bootFall 5.6s -1.8s linear infinite}
+.falling.far{left:38.5%;width:.57%;animation-duration:8.4s;animation-delay:-4s}
+.falling:before{content:"";position:absolute;inset:-640% -270% 0 -260%;transform-origin:50% 100%;transform:rotate(23deg);background:linear-gradient(0deg,#fffce9 1%,#ffa534 13%,#ec752b88 32%,#1a1814a1 64%,transparent);clip-path:polygon(45% 100%,35% 77%,37% 63%,20% 44%,26% 38%,6% 10%,68% 0,56% 36%,68% 50%,56% 83%,57% 100%)}
+.falling:after{content:"";position:absolute;inset:0;background:linear-gradient(58deg,#211913 60%,#ffb02a 75%,#fff);clip-path:polygon(30% 4%,92% 16%,80% 79%,30% 98%,21% 56%,7% 52%);animation:bootTumble 2s infinite linear}
+@keyframes bootTumble{to{transform:rotate(360deg)}}
+@keyframes bootFall{0%{opacity:0;transform:translate(330%,-780%)}10%,68%{opacity:.92}83%,100%{opacity:0;transform:translate(-380%,900%)}}
+/* An outbound pair seen in perspective against the broken ring. */
+.bootWing{position:absolute;left:39%;top:12.4%;width:9%;aspect-ratio:160/56;opacity:0;animation:flyPast 8.7s .05s infinite}
+.bootWing svg{width:100%;position:absolute;transform:rotate(16deg)}
+.bootWing:before{content:"";position:absolute;inset:43% -167% -52% 77%;transform:rotate(16deg);transform-origin:6% 34%;background:radial-gradient(ellipse 14% 19% at 5% 34%,#fff 3%,#ffaa47c9 20%,transparent 95%),linear-gradient(transparent 30%,#ffecd995 34%,transparent 39%);mask-image:linear-gradient(90deg,#000,transparent);-webkit-mask-image:linear-gradient(90deg,#000,transparent)}
+.bootWing.escort{left:41%;top:10.2%;width:6.6%;animation-delay:.36s}
+@keyframes flyPast{
+ 0%{transform:translate(-50%,-50%) scale(.09);animation-timing-function:ease-in}
+ 7%{opacity:.85;transform:translate(-109%,-98%) scale(.22);animation-timing-function:cubic-bezier(.52,0,.94,.48)}
+ 24%{opacity:1;transform:translate(-680%,-566%) scale(1.25)}
+ 25%,100%{opacity:0;transform:translate(-700%,-580%) scale(1.25)}
 }
-@media(max-height:480px) and (orientation:landscape){
- .bootReadout{width:42vw;left:5vw;top:51%}.bootStat{margin-top:6vh}#bootTrack{margin:7px 0 10px}.bootTip{font-size:11px}
+.bootRain{position:absolute;inset:-210px -25vh 0 0;opacity:.48;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='251' height='203' fill='none' stroke='%23ffedd8' stroke-width='.8'%3E%3Cpath opacity='.42' d='M21 10l-3 21m64 37-5 34m42 13-2 14m84-94-3 21m-32 43-5 34m69 12-2 14M46 140l-4 28'/%3E%3Cpath opacity='.25' d='M74 9l-1 7m57 35-3 21m9 95-3 21m101-98-2 14M14 70l-4 28m74 70-2 14m90-159-1 7'/%3E%3C/svg%3E");animation:bootRain .55s infinite linear;transform-origin:top;transform:skew(-8deg)}
+@keyframes bootRain{to{transform:translateY(203px) skew(-8deg)}}
+.bootAsh{position:absolute;left:2%;top:30%;width:2px;height:2px;border-radius:50%;background:#ffd596;box-shadow:6vw 7vh 1px #ff7b26,18vw -4vh #ffc875,36vw 14vh #ffa84a,51vw -11vh 1px #ffe6b4,77vw 2vh #ff8735,97vw 15vh 2px #ffb86a,87vw 40vh #ffb362,59vw 30vh 1px #ffd88e,41vw 41vh 1px #ffbf5c,9vw 46vh #ffe19b,71vw 52vh #ff9234,28vw 57vh 2px #fd8131,18vw 32vh 1px #ffd991,91vw 50vh #ffbd77;animation:bootWind 5s -1s linear infinite}
+.bootAsh.near{animation:bootWind 3.5s -2.7s linear infinite;top:38%;left:8%;width:4px;background:#ffbc67}
+@keyframes bootWind{0%{transform:translate(1vw,9vh);opacity:0}23%,65%{opacity:1}100%{transform:translate(-9vw,-16vh);opacity:0}}
+.bootTitle{position:absolute;right:6.5%;width:min(36vw,71vh,715px);top:42%;transform:translateY(-50%);animation:bootTitle .62s ease-out}
+@keyframes bootTitle{from{opacity:0;transform:translateY(-39%)}}
+.bootMark{aspect-ratio:439/106;background:var(--mark) center/contain no-repeat;position:relative;overflow:hidden;isolation:isolate}
+.bootMark i{position:absolute;inset:0;display:block;mask:var(--mark) center/contain no-repeat;-webkit-mask:var(--mark) center/contain no-repeat}
+.bootMark i:before{content:"";position:absolute;inset:0;background:linear-gradient(108deg,transparent 34%,#fff 48%,#ffffff22 54%,transparent 67%);transform:translateX(-85%);animation:bootShine 5s .25s infinite ease-in-out}
+@keyframes bootShine{36%,100%{transform:translateX(85%)}}
+.bootName{display:flex;align-items:center;gap:1em;margin:.5em 2% 0 1%;letter-spacing:.54em;font:italic 800 clamp(10px,min(1.78vw,3.4vh),33px)/1 Arial;color:#fffbf2;text-shadow:0 2px 10px #0d0a08}
+.bootName:before,.bootName:after{content:"";flex:1;height:.14em;background:linear-gradient(90deg,#f44b18,#ffb05f);transform:skew(-24deg)}
+.bootName:after{margin-left:-.54em;background:linear-gradient(90deg,#ffb05f,#f44b18)}
+.bootReadout{position:absolute;left:var(--margin);right:var(--margin);bottom:max(5vh,env(safe-area-inset-bottom));font-size:clamp(14px,1.2vw,20px)}
+.bootStat,.bootTip{display:flex;align-items:center;gap:.62em}
+.bootStat{letter-spacing:.09em;font-weight:700;line-height:1.1;text-shadow:0 2px 7px #010304}
+.bootStat svg{width:1.7em;flex:none;color:#ff9347}
+#bootPct{margin-left:auto;font-weight:750;font-size:2.35em;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.045em;transform:skewX(-9deg)}
+#bootPct:after{content:"%";font-size:.51em;margin-left:.22em;color:#ffac63}
+#bootTrack{position:relative;height:5px;margin:.65em 0 1.14em;background:#acbfd13b;transform:skew(-20deg)}
+#bootTrack:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#050810b3 calc(10% - 2px) 10%)}
+#bootFill{height:100%;position:relative;overflow:hidden;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#ef491c,#ff8639 65%,#ffcb7d);transition:transform .16s linear}
+#bootFill:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 40%,#fff7cc98,transparent 60%);animation:bootSweep 1.8s linear infinite}
+@keyframes bootSweep{from{transform:translateX(-62%)}to{transform:translateX(62%)}}
+#bootHead{position:absolute;inset:0;transform:translateX(-100%);transition:transform .16s linear;z-index:1}
+#bootHead:after{content:"";position:absolute;right:-2px;top:-3px;bottom:-3px;width:4px;background:#fff8e2;box-shadow:0 0 8px 2px #ff9a31,0 0 22px 5px #ff872cc4}
+.bootTip{font-size:clamp(13px,1.05vw,17px);line-height:1.55;font-weight:500;align-items:flex-start;color:#dae0e6;gap:1em}
+.bootTip b{color:#ffb777;font-weight:700;flex:none;letter-spacing:.08em}
+#bootRetry:not([hidden]){font-size:16px;font-weight:730;background:#ffab58;color:#14151d;min-height:44px;padding:10px 25px;margin-top:12px;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%)}
+#startup.failed #bootFill:after{display:none}
+#startup.failed .bootTip b{display:none}
+#startup.ready .bootCore{opacity:1}
+#startup.ready #bootHead,#startup.ready #bootFill{transition-duration:.08s}
+@media(min-aspect-ratio:2/1){
+ .bootArt{width:181vh;top:0;left:0;transform:none;mask-image:linear-gradient(90deg,#000 76%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 76%,transparent)}
+ .bootShade{background:linear-gradient(270deg,#050b13,transparent 52%),linear-gradient(0deg,#040913,transparent 30%)}
+}
+@media(max-aspect-ratio:5/4){
+ .bootArt{left:24%}
+ .bootTitle{right:4%;width:40vw}
+}
+@media(orientation:portrait){
+ .bootArt{top:0;left:36%;width:max(124vh,109vw);transform:translateX(-27.87%)}
+ .bootShade{background:linear-gradient(0deg,#040a12 12%,#060e18 30.5%,#060d17c2 36%,#05091418 45%,transparent 57%)}
+ .bootTitle{top:66%;left:50%;right:auto;width:min(74vw,35vh);margin-left:max(-37vw,-17.5vh)}
+ .bootName{font-size:min(3.7vw,1.75vh)}
+ .bootReadout{bottom:max(5.8vh,calc(12px + env(safe-area-inset-bottom)));font-size:clamp(14px,3.9vw,19px)}
+ .bootTip{min-height:3.1em;font-size:clamp(12px,3.2vw,16px);gap:.75em}
+ .bootStat{letter-spacing:.04em}
+ #bootPct{font-size:2.16em}
+ .failed .bootTitle{display:none}
+ .failed .bootTip{min-height:0}
+ .failed .bootReadout{padding-top:2vh;background:linear-gradient(transparent,#050d16 40%)}
+}
+@media(max-height:690px) and (orientation:portrait){
+ .bootReadout{bottom:max(3vh,env(safe-area-inset-bottom));font-size:13px}
+ .bootTitle{width:32vh;margin-left:-16vh;top:65%}
+ #bootTrack{margin:7px 0 12px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .bootReadout{left:auto;right:var(--margin);width:41%;bottom:max(9vh,env(safe-area-inset-bottom));font-size:13px}
+ .bootShade{background:linear-gradient(270deg,#030811ed,#040a13ae 38%,transparent 58%),linear-gradient(0deg,#04091391,transparent 26%)}
+ .bootTitle{right:calc(var(--margin) + 2vw)}
+ .failed .bootReadout{bottom:max(4vh,env(safe-area-inset-bottom))}
+ .bootTitle{top:37%}
+ #bootPct{font-size:1.86em}
+ .bootTip{font-size:12px}
+ #bootTrack{height:4px;margin:6px 0 9px}
+ .failed .bootTitle{top:24%;width:34vw}
+ .bootTip{min-height:3.1em}
 }
 @media(prefers-reduced-motion:reduce){
- .bootSight:before,.bootSight:after,.bootSight i,#bootTrack:after{animation:none}#bootFill{transition:none}
-}
-</style><link rel="preload" as="image" href="art/arrival.webp" fetchpriority="high"><link rel="preload" as="image" href="art/spire.webp"><link rel="preload" as="image" crossorigin="anonymous" href="art/carrier.webp"><link rel="preload" as="image" crossorigin="anonymous" href="art/burst.webp"><link rel="preload" as="image" href="art/citadel.webp" fetchpriority="low"></head>
+ #startup *,#startup :before,#startup :after{animation:none!important;transition:none!important}
+ .falling,.bootWeather,.bootWing{display:none}
+}</style><link rel="preload" as="image" href="art/forge.webp" fetchpriority="high"><link rel="preload" as="image" href="art/arrival.webp"><link rel="preload" as="image" href="art/spire.webp"><link rel="preload" as="image" crossorigin="anonymous" href="art/carrier.webp"><link rel="preload" as="image" crossorigin="anonymous" href="art/burst.webp"><link rel="preload" as="image" href="art/citadel.webp" fetchpriority="low"></head>
 <body>
 <div id="startup">
- <div class="bootArt" aria-hidden="true"><span class="bootSight"><i></i></span></div>
+ <div class="bootArt" aria-hidden="true">
+  <div class="bootScene">
+   <span class="bootRift"></span>
+   <i class="falling"></i><i class="falling far"></i>
+   <div class="bootWing">
+    <svg viewBox="0 0 160 56"><g id="interceptor">
+     <path fill="#171b20" stroke="#ffdc9e" stroke-width=".85" d="M1 29 46 20 57 15 72 15 100 1 109 2 93 17 118 16 135 6 140 7 135 21 150 24 141 31 131 30 143 41 133 40 116 35 97 36 117 54 103 53 63 34 39 34Z"/>
+     <path fill="#4a4d4d" d="M2 29 51 22 72 19 111 25 55 27Zm51 4 37 1 21 17-30-16Z"/>
+     <path fill="#ffbb67" d="M39 23 59 16 74 17 62 19Zm81-5 19-11-7 9Zm-31 8 49-2-6 3Z"/>
+    </g></svg>
+   </div>
+   <div class="bootWing escort"><svg viewBox="0 0 160 56"><use href="#interceptor"/></svg></div>
+   <div class="bootCore"><i></i></div>
+  </div>
+ </div>
+ <div class="bootWeather" aria-hidden="true">
+  <div class="bootRain"></div><div class="bootAsh"></div><div class="bootAsh near"></div>
+ </div>
  <div class="bootShade"></div>
- <div class="bootReadout">
-  <div class="bootMark" role="img" aria-label="天穹断层"></div>
+ <div class="bootTitle">
+  <div class="bootMark" role="img" aria-label="天穹断层"><i></i></div>
   <div class="bootName" aria-hidden="true">SKYBREAK</div>
-  <div class="bootStat"><span id="bootStage" role="status">正在连接机库</span><strong id="bootPct"></strong></div>
-  <div id="bootTrack" role="progressbar" aria-label="游戏加载进度" aria-valuemin="0" aria-valuemax="100"><div id="bootFill"></div></div>
-  <div class="bootTip"><b>作战提示</b><span id="bootHint">机甲会自动开火，左右移动避开红色落点。</span></div>
+ </div>
+ <div class="bootReadout">
+  <div class="bootStat">
+   <svg viewBox="0 0 34 30" aria-hidden="true"><path fill="currentColor" d="M0 2l13 6 4 8 4-8 13-6-5 9-6 2 5 1-3 4-6 1-2 7-2-7-6-1-3-4 5-1-6-2z"/><path fill="white" d="M17 1l2.6 5-2.6 5-2.6-5z"/></svg>
+   <span id="bootStage" role="status">正在连接机库</span>
+   <strong id="bootPct">0</strong>
+  </div>
+  <div id="bootTrack" role="progressbar" aria-label="游戏加载进度" aria-valuemin="0" aria-valuemax="100"><div id="bootFill"></div><i id="bootHead"></i></div>
+  <div class="bootTip"><b>作战提示</b><span id="bootHint">机甲自动开火，左右移动避开红色落点。</span></div>
   <button id="bootRetry" hidden type="button">重新加载</button>
  </div>
 </div>
 <script>(()=>{
  const at=id=>document.getElementById(id)
- const messages=['机甲会自动开火，左右移动避开红色落点。','炮击命中前的 0.36 秒内闪避，可以触发反击。','拦截网只能从缺口穿过，跟着青色箭头移动。','击破首领的蓝色护甲，再对金色核心释放技能。']
- let index=0
+ const screen=at('startup'),core=screen.querySelector('.bootCore')
+ const messages=['机甲自动开火，左右移动避开红色落点。','在炮击命中前 0.36 秒内闪避，可触发反击。','跟随青色箭头，从拦截网的缺口穿过。','击破首领蓝色护甲后，瞄准金色核心开大。']
+ let index=0,ready=false
  const hint=setInterval(()=>{at('bootHint').textContent=messages[++index%messages.length]},4600)
- const track=at('bootTrack')
+ const track=at('bootTrack'),stage=at('bootStage')
  function show(n,label){
-  if(!at('startup'))return
-  at('bootStage').textContent=label
+  if(!screen.isConnected||ready)return
+  if(stage.textContent!==label)stage.textContent=label
   at('bootFill').style.transform='scaleX('+n/100+')'
-  at('bootPct').textContent=n+'%'
+  at('bootHead').style.transform='translateX('+(n-100)+'%)'
+  core.style.opacity=.38+.0062*n
+  at('bootPct').textContent=n
   track.setAttribute('aria-valuenow',n)
  }
- function finish(){
+ function finish(enter){
+  if(ready)return
   clearInterval(hint)
-  if(!at('startup'))return
   show(100,'机库已就绪')
-  at('startup').remove()
+  ready=true
+  screen.classList.add('ready')
   delete window.skyBoot
+  // Open the native announcement after the plate fades. No minimum loading time.
+  const leave=()=>{
+   if(!screen.isConnected)return
+   at('home').removeAttribute('inert')
+   screen.remove()
+   enter?.()
+  }
+  if(document.hidden||!screen.animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return leave()
+  const exit=screen.animate([{opacity:1},{opacity:1,offset:.25},{opacity:0}],{duration:300,easing:'ease-out',fill:'forwards'})
+  const fallback=setTimeout(leave,470)
+  exit.onfinish=exit.oncancel=()=>{clearTimeout(fallback);leave()}
  }
  function fail(error){
   clearInterval(hint)
-  if(!at('startup'))return
+  if(ready||!screen.isConnected)return
   console.error(error)
   at('startup').classList.add('failed')
   at('bootStage').textContent='加载中断'
@@ -103,20 +209,20 @@ document.documentElement.classList.toggle('mobile',document.documentElement.hasA
      watch()
      size+=value.byteLength
      parts.push(value)
-     const n=Math.min(99,Math.floor(size*100/total))
+     const n=Math.min(98,Math.floor(size*98/total))
      if(n!==percent){show(n,'正在载入作战系统');percent=n}
     }
     file=new Blob(parts,{type:'text/javascript'})
    }else file=new Blob([await res.arrayBuffer()],{type:'text/javascript'})
    if(file.size!==total)throw Error('Incomplete game download')
-   show(100,'正在启动机库')
+   show(99,'正在启动机库')
    source=URL.createObjectURL(file)
    const el=document.createElement('script')
    await new Promise((ok,no)=>{
     el.onload=ok;el.onerror=()=>no(Error('Cannot load game'))
     el.src=source;document.body.append(el)
    })
-   if(at('startup'))throw Error('Game did not initialize')
+   if(!ready)throw Error('Game did not initialize')
   }catch(error){fail(error)}finally{
    clearTimeout(timeout)
    if(source)URL.revokeObjectURL(source)
@@ -1006,7 +1112,7 @@ button:active{scale:.98}
 #announcement::backdrop{background:#0207139e;backdrop-filter:blur(5px)}
 .noticeHead{position:relative;isolation:isolate;aspect-ratio:2.18;display:flex;align-items:flex-end;padding:0 var(--pad) 3px}
 .noticeHead:before,.noticeHead:after{content:"";position:absolute;inset:0;z-index:-1}
-.noticeHead:before{background:url(art/forge.webp) 50% 28%/cover;transform:scaleX(-1)}
+.noticeHead:before{background:var(--forge) 50% 28%/cover;transform:scaleX(-1)}
 .noticeHead:after{background:linear-gradient(0deg,var(--base),#0b1420a6 19%,transparent 58%),linear-gradient(100deg,#06111d77,transparent 58%)}
 #noticeLabel{position:absolute;left:var(--pad);top:20px;display:flex;align-items:center;gap:8px;letter-spacing:.14em;font-size:13px;font-weight:670;color:#ffe2c3;text-shadow:0 1px 6px #000}
 #noticeLabel svg{color:#ffae62}
@@ -1441,7 +1547,7 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
 #world.casting:not(.inField) #sky{visibility:visible;opacity:var(--return,0)}
 </style>
 <div id="world" hidden><div id="sky"></div><div id="canvas"></div><div id="glass"></div></div>
-<section id="home">
+<section id="home" inert>
   <div class="keyArt" aria-hidden="true"><i class="optic"></i></div>
   <div class="haze" aria-hidden="true"></div>
   <canvas id="squall" aria-hidden="true"></canvas>
@@ -1499,7 +1605,7 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
     <button id="enterBase" type="button" data-dismiss autofocus><span>进入基地</span><i data-i="dash"></i></button>
   </div>
 </dialog>
-<script>skyBoot.start("engine.js?v=e4bd608cc73e",10226406)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
+<script>skyBoot.start("engine.js?v=35d5b9b2a3cb",10226424)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
