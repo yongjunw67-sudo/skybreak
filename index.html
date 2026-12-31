@@ -1224,6 +1224,18 @@ html:has(#nl-badge-frame,script[data-nf-variant="public"]) #modal #panel{max-hei
  #walkaround .lens button{height:min(39px,14dvh)}
 }
 
+/* Keep the counter cue on the control itself even when smoke covers the deck. */
+#hud #control #dash.ready.counter {
+ color:#231400;text-shadow:none;
+ background:linear-gradient(155deg,#fff6ac,#ffbb30 74%) padding-box,linear-gradient(#fffde1,#ff9823) border-box;
+ box-shadow:0 0 0 2px #422000,0 0 18px #ffad2e;
+}
+#hud #control #dash.ready.counter::before {
+ content:"";position:absolute;inset:-9px;border:2px solid #fff6b6;
+ border-top-color:transparent;border-bottom-color:transparent;border-radius:50%;pointer-events:none;
+}
+#hud #control #dash.ready.counter small {text-shadow:0 2px 4px #031630}
+
 #panel[data-popup=help]{width:min(94vw,548px);padding:clamp(16px,3vh,24px);max-height:96%;scrollbar-width:thin}
 #panel[data-popup=help] h2{margin:0 0 16px;font-size:23px}
 .chapters,.lessonActions{display:flex;gap:8px}
@@ -1487,7 +1499,7 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
     <button id="enterBase" type="button" data-dismiss autofocus><span>进入基地</span><i data-i="dash"></i></button>
   </div>
 </dialog>
-<script>skyBoot.start("engine.js?v=a2e5fdc247db",10215865)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
+<script>skyBoot.start("engine.js?v=64c299d4be09",10217808)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
