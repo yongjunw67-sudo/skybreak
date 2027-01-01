@@ -1125,11 +1125,11 @@ button:active{scale:.98}
  --pad:clamp(17px,5.3vw,25px);--base:#0a121d;
  position:fixed;inset:0;margin:auto;padding:0;width:min(422px,calc(100% - 34px));max-width:none;
  max-height:calc(100vh - 30px);max-height:calc(100dvh - 30px);overflow:auto;overscroll-behavior:contain;
- color:#f5f8fc;text-align:left;border:1px solid #8d9fae99;
+ color:#f5f8fc;text-align:left;border:1px solid #92c1d579;
  background:linear-gradient(123deg,#182838,#0a141f 51%,#0b1420);touch-action:manipulation;
  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))
 }
-#announcement[open]{animation:incoming .29s cubic-bezier(.19,.8,.22,1)}
+#announcement[open]{animation:incoming .34s cubic-bezier(.19,.8,.22,1)}
 @keyframes incoming{from{opacity:.3;transform:translateY(11px) scale(.97)}}
 #announcement::backdrop{background:#010812bb;backdrop-filter:blur(3px)}
 #announcement:before,#announcement:after{content:"";position:absolute;height:3px;z-index:2;pointer-events:none}
@@ -1137,33 +1137,45 @@ button:active{scale:.98}
 #announcement:after{bottom:0;right:0;width:24%;background:repeating-linear-gradient(-60deg,#ff9d5a 0 4px,transparent 4px 7px)}
 .noticeHead{position:relative;isolation:isolate;aspect-ratio:2.23;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) 12px;overflow:hidden}
 .noticeHead:before,.noticeHead:after{content:"";position:absolute;inset:0;z-index:-1}
-.noticeHead:before{background:var(--forge) 50% 23%/108% auto no-repeat;transform:scaleX(-1)}
-.noticeHead:after{background:linear-gradient(0deg,#0e1925 0%,#0c1825b0 13%,transparent 41%),linear-gradient(90deg,#07101ceb,#07101c73 45%,transparent 75%)}
+.noticeHead:before{background:var(--arrival) 23% 24%/118% auto no-repeat}
+.noticeHead:after{background:linear-gradient(0deg,#0e1925 0%,#0c1825ce 12%,transparent 48%),linear-gradient(90deg,#07101cf0,#07101c69 45%,transparent 67%)}
+.noticeEye{position:absolute;left:71.2%;top:26.7%;width:38%;height:13%;transform:translate(-50%,-50%) rotate(-21deg);pointer-events:none;background:radial-gradient(ellipse closest-side,#e7ffffc4,#32dfff73 25%,transparent);mix-blend-mode:screen}
+.noticeEye:after{content:"";position:absolute;inset:48% -18%;background:linear-gradient(90deg,transparent,#4fe7ff,#fff,#59dfff,transparent)}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still) .noticeEye{animation:commLink 3.4s ease-in-out infinite}
+}
+@keyframes commLink{0%,100%{opacity:.47}36%{opacity:1}64%{opacity:.64}}
 #noticeLabel{position:absolute;left:var(--pad);top:17px;display:flex;align-items:center;gap:8px;letter-spacing:.16em;font-size:13px;font-weight:740;color:#ffbc80;text-shadow:0 1px 8px #000}
-#noticeLabel svg{width:17px}
+#noticeLabel svg{width:18px}
+#noticeLabel:after{content:"";width:27px;height:13px;background:repeating-linear-gradient(90deg,#ffae64 0 2px,transparent 2px 4px);clip-path:polygon(0 44%,17% 26%,30% 45%,48% 0,65% 46%,83% 23%,100% 40%,100% 60%,83% 77%,65% 54%,48% 100%,30% 55%,17% 74%,0 56%)}
+
 .noticeFlight{display:flex;align-items:center;gap:9px;letter-spacing:.34em;font-size:11px;font-weight:760;color:#ffaf70;line-height:1.2;margin-bottom:7px}
 .noticeFlight i{width:26px;height:3px;transform:skew(-34deg);background:linear-gradient(90deg,#ff7733 0 61%,transparent 61% 69%,#ffad5c 69% 81%,transparent 81% 89%,#ffcd8d 89%)}
-#noticeTitle{margin:0;color:white;font-size:clamp(22px,6.65vw,30px);line-height:1.23;letter-spacing:.025em;font-weight:900;transform:skewX(-7deg);text-shadow:0 3px 12px #01060d}
+#noticeTitle{margin:0;color:white;font-size:clamp(22px,6.65vw,30px);line-height:1.23;letter-spacing:.05em;font-weight:900;transform:skewX(-7deg);text-shadow:0 3px 12px #01060d}
 #skipNotice{position:absolute;top:4px;right:5px;height:44px;width:44px;color:white;isolation:isolate;z-index:2}
 #skipNotice:before{content:"";inset:7px;position:absolute;border:1px solid #e4edf745;background:#07101cbb;z-index:-1;clip-path:var(--edge)}
 #skipNotice:hover:before{background:#914016}
 #skipNotice svg{width:17px}
 .noticeContent{padding:0 var(--pad) 21px;background:linear-gradient(180deg,#0e1925,#0c1622 66%,#08111b)}
-#noticeMessage{position:relative;padding:2px 0 15px;color:#dfebf6;font-size:clamp(13px,3.6vw,15px);font-weight:500;line-height:1.85;letter-spacing:.012em}
+#noticeMessage{position:relative;padding:3px 0 15px;color:#d3dee9;font-size:clamp(13px,3.6vw,15px);font-weight:500;line-height:1.85;letter-spacing:.012em}
 #noticeMessage:after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,#ffaf5d 7%,#768fa769 7%,#768fa731)}
 #noticeMessage p{margin:0}
+#noticeMessage p+p{color:#f5f7fa;font-weight:610}
+
 #credit{display:flex;align-items:center;gap:11px;padding:14px 0 17px;text-decoration:none;color:#f4f7fa;font-size:15px;line-height:1.3;font-weight:560}
 #credit .portrait{flex:none;background:linear-gradient(145deg,#ffd497,#ff8238 45%,#779cc7 46%,#b0c7d4);width:49px;height:49px;padding:2px}
 #credit .portrait,#credit img{clip-path:polygon(50% 0,96% 23%,96% 77%,50% 100%,4% 77%,4% 23%)}
 #credit img{display:block;width:100%;height:100%;object-fit:cover}
 #credit strong{color:#ffad69;font-size:1.1em;font-weight:780}
 #credit small{display:block;color:#b1c2d4;font-size:13px;font-weight:530;letter-spacing:.035em;margin-top:4px}
-#credit span{display:flex;align-items:center;justify-content:center;gap:6px;margin-left:auto;padding:9px 9px;color:#eaf4ff;background:#172534;border:1px solid #b7d4ee40;font-size:13px;font-weight:620;white-space:nowrap}
+#credit span{display:flex;align-items:center;justify-content:center;gap:6px;margin-left:auto;padding:9px 9px;color:#eaf4ff;background:linear-gradient(115deg,#2a394b,#172534);border:1px solid #b7d4ee68;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);font-size:13px;font-weight:620;white-space:nowrap}
 #credit span svg:last-child{color:#ffb66e}
 #credit:hover span,#credit:focus-visible span{border-color:#ffb565;color:#fff}
 #enterBase{position:relative;width:100%;min-height:49px;color:#14161c;font-weight:870;letter-spacing:.15em;font-size:18px;clip-path:var(--edge);background:linear-gradient(105deg,#ffcb86,#ff9945 65%,#ff7a32);box-shadow:inset 0 1px #fff8;overflow:hidden}
 #enterBase:before{content:"";position:absolute;right:0;width:29%;height:100%;background:repeating-linear-gradient(-56deg,transparent 0 5px,#fff3 5px 7px);mask-image:linear-gradient(90deg,transparent,#000);-webkit-mask-image:linear-gradient(90deg,transparent,#000)}
 #enterBase span{transform:skewX(-7deg)}
+#enterBase:after{content:"";position:absolute;left:16px;width:26px;height:22px;background:#40240fe3;clip-path:polygon(0 8%,37% 24%,50% 53%,63% 24%,100% 8%,86% 40%,70% 45%,84% 49%,73% 65%,59% 70%,50% 95%,41% 70%,27% 65%,16% 49%,30% 45%,14% 40%)}
+
 #enterBase i{position:absolute;right:18px;font-size:.85em}
 #enterBase:focus-visible{outline:none}
 #announcement.keyNav #enterBase:focus-visible{outline:2px solid white;outline-offset:-5px}
@@ -1178,7 +1190,8 @@ button:active{scale:.98}
 @media(max-height:490px) and (min-width:480px){
  #announcement[open]{display:grid;grid-template-columns:40% 60%;width:min(627px,calc(100% - 28px));--pad:16px}
  .noticeHead{aspect-ratio:auto;min-height:221px;padding-bottom:18px}
- .noticeHead:before{background-position:13% 50%;background-size:cover}
+ .noticeHead:before{background-position:64% 50%;background-size:cover}
+ .noticeEye{left:64%;top:26%;width:65%}
  .noticeHead:after{background:linear-gradient(130deg,#07101adc,transparent 35%),linear-gradient(0deg,#08101c 0%,#08101ca1 25%,transparent 63%)}
  #noticeTitle{font-size:clamp(17px,3.36vw,23px);letter-spacing:0}
  #noticeLabel{top:14px}
@@ -1565,6 +1578,78 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
 #sky.sector1{background-position:54% center}}
 
 #world.casting:not(.inField) #sky{visibility:visible;opacity:var(--return,0)}
+
+/* Atmospheric falloff behind the game UI. Retain unfiltered geometry and text. */
+#world,#hud{--skyglow:#ffab5c;--shaft:#ffb36d24;--shade:#061421}
+#world[data-sector="1"],#hud[data-sector="1"]{--skyglow:#75ebff;--shaft:#aff4ff30;--shade:#06192a}
+#world[data-sector="2"],#hud[data-sector="2"]{--skyglow:#d0a0ff;--shaft:#bf8cff32;--shade:#110e26}
+#sky:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--shade),transparent 61%),radial-gradient(ellipse at 60% 21%,var(--shaft),transparent 49%)}
+#world #glass{
+ background:linear-gradient(180deg,#030b19a8,transparent 23%,transparent 73%,#020714bd),
+ radial-gradient(ellipse 45% 32% at 66% 18%,var(--shaft),transparent 93%);
+ box-shadow:inset 0 0 9vmin #01091476
+}
+#hud #stats,#hud #stage,#hud #gunhud{
+ background:linear-gradient(116deg,#071421f7,#102134df 65%,#08101ae0);
+ border:1px solid #a7c9ea4d;border-radius:0;box-shadow:inset 0 1px #fff1;
+}
+#hud #stats{--health:#56f2bc;border-left:3px solid var(--health);border-top-right-radius:10px}
+#hud #stats.critical{--health:#ff6753;background:linear-gradient(118deg,#471724,#150d19ef)}
+#stats>div:first-child{display:flex;gap:.49em;align-items:center;white-space:nowrap}
+#stats .pilotBadge{color:#ffad65;width:1.33em;height:1.12em;flex:none}
+#stats #hp{margin-left:auto;color:var(--health)}
+#stats .meter,#stage>.meter{background:#6a879c45;position:relative}
+#stats .meter:not(.xp):after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1.2px),#071220aa calc(10% - 1.2px) 10%)}
+#stats #life{background:linear-gradient(90deg,#039d98,var(--health) 72%);box-shadow:inset 0 1px #ffffff70}
+#stats.critical #life{background:linear-gradient(90deg,#df2c45,var(--health))}
+#stats #xp{background:linear-gradient(90deg,#4277cb,#9be9ff)}
+#hud #stage{border-right:2px solid var(--skyglow)}
+#stage #progress{background:linear-gradient(90deg,#ec732b,#ffc47e);box-shadow:0 0 7px #ffb96775}
+#stage:has(#boss:not([hidden])){border-color:#ff9e5659;border-right:2px solid #ff804f;background:linear-gradient(110deg,#261520f7,#111322ed)}
+#hud #wave{color:#ffdfb8}
+#hud #score{color:#e5f2ff}
+#hud #boss.casting #cast{color:#ffbe77}
+#hud #topbuttons button{border-radius:5px;color:#f3fbff;background:linear-gradient(135deg,#172e40d9,#050d19ef);border:1px solid #a9c9e154;box-shadow:inset 0 1px #efffff16}
+#hud #gunhud{border-left:2px solid #7decff;color:#eefaff;clip-path:polygon(0 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%)}
+#hud #tip:not(:empty){border-left-width:3px;font-weight:700}
+#hud #tip.danger{background:linear-gradient(110deg,#961637,#54152cf5);color:#fff}
+#hud #tip.counter{color:#211503;background:linear-gradient(110deg,#ffdc7a,#ffaa43)}
+#hud #banner:not([data-boss]){
+ background:linear-gradient(90deg,transparent,#051225ca 21%,#0a1525ca 79%,transparent);
+ padding:.19em 2.2em .23em;letter-spacing:.1em;line-height:1.25;
+ text-shadow:0 2px 6px #030914;filter:none
+}
+#hud #banner:not([data-boss]):before,#hud #banner:not([data-boss]):after{
+ content:"";position:absolute;top:39%;height:.35em;width:1.65em;
+ background:linear-gradient(90deg,transparent,var(--skyglow));
+ clip-path:polygon(0 38%,83% 38%,100% 0,90% 78%,0 78%)
+}
+#hud #banner:not([data-boss]):before{left:.18em}
+#hud #banner:not([data-boss]):after{right:.18em;transform:scaleX(-1)}
+#hud #banner:not([data-boss]) small{font-size:max(.48em,11px);color:var(--skyglow);letter-spacing:.08em;margin-top:.16em}
+#hud #amounts b{font-weight:850;text-shadow:0 2px 3px #020714,0 0 5px #020714;paint-order:stroke fill;-webkit-text-stroke:2px #080e1ce6}
+#hud #combo{text-shadow:0 2px 6px #050918,0 0 4px #040819}
+#hud #combo b{font-weight:830;color:#ffcc7c;transform:skew(-8deg)}
+#hud #control button:not(.ready),#hud #control #dash.ready:not(.counter){
+ background:radial-gradient(ellipse at 50% 0,#274457,#071725ef 82%) padding-box,conic-gradient(var(--c) var(--p),#345069 0) border-box;
+ box-shadow:0 0 0 2px #021425d9,inset 0 0 0 2px #020c18c7
+}
+#hud #control #dash.ready:not(.counter){--c:#ff9a47;background:radial-gradient(ellipse at 50% 0,#633825,#191726 80%) padding-box,linear-gradient(150deg,#ffcd80,#fb792e) border-box;color:#ffdb9d}
+#hud #control small,#hud #steer:after{color:white;text-shadow:0 1px 4px #010611,0 0 6px #010613}
+#hud #steer{background:linear-gradient(120deg,#0c1e33dc,#02101dd9);border-color:#9ac7e8a1}
+#hud #steer i{box-shadow:0 0 12px #2bcafa52,inset 0 1px 12px #85e5ff47}
+.mobile #hud #amounts b{font-size:clamp(13px,3.38vw,17px)}
+@media(orientation:portrait) and (max-width:379px),(orientation:landscape) and (max-width:760px){
+ #stats .pilotBadge{display:none}
+ #hud #banner:not([data-boss]){font-size:15px}
+}
+@media(orientation:portrait){
+ .mobile #hud #stats{padding-block:4px}
+ .mobile #hud #stage{top:calc(var(--bar) + 1px);border-left:3px solid var(--skyglow)}
+}
+@media(orientation:landscape) and (max-height:480px){
+ .mobile #hud #amounts b{font-size:12px}
+}
 </style>
 <div id="world" hidden><div id="sky"></div><div id="canvas"></div><div id="glass"></div></div>
 <section id="home" inert>
@@ -1590,7 +1675,7 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
  <button type="button" data-act="skipCast" aria-label="跳过大招动画">跳过 <svg width="17" height="14" viewBox="0 0 17 14" fill="currentColor"><path d="M0 1L7 7 0 13ZM7 1L14 7 7 13ZM15 1H17V13H15Z"/></svg></button>
  <div id="reelTrack"></div>
 </div>
-<div id="stats"><div><strong id="profile"></strong><span id="hp"></span></div><div class="meter"><b id="life"></b></div><div class="meter xp"><b id="xp"></b></div><div id="chips"></div></div>
+<div id="stats"><div><svg class="pilotBadge" viewBox="0 0 30 24" fill="currentColor" aria-hidden="true"><path d="M0 2l11 4 4 8 4-8 11-4-4 7-5 2 5 1-4 4-4 1-3 6-3-6-4-1-4-4 5-1-5-2Z"/><path fill="white" d="M15 0l3 5-3 6-3-6Z"/></svg><strong id="profile"></strong><span id="hp"></span></div><div class="meter"><b id="life"></b></div><div class="meter xp"><b id="xp"></b></div><div id="chips"></div></div>
 <div id="stage"><div id="wave"></div><div class="meter"><b id="progress"></b></div><div id="boss" hidden><div class="enemyTitle"><span id="foeName"></span><span id="cast"></span></div><div class="meter"><i id="hullLoss" aria-hidden="true"></i><b id="hull"></b></div><div class="shieldBar"><i id="shieldLoss" aria-hidden="true"></i><i id="shield"></i></div></div><div id="score"></div></div>
 <div id="topbuttons"><button data-act="sound" aria-label="声音"></button><button data-act="pause" aria-label="暂停"><i data-i="pause"></i></button></div>
 
@@ -1609,14 +1694,15 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
 <dialog id="announcement" aria-labelledby="noticeLabel noticeTitle" aria-describedby="noticeMessage credit">
   <div class="noticeHead">
     <div id="noticeLabel"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 5a10 10 0 0 0 0 14m14 0a10 10 0 0 0 0-14M8 8a5.7 5.7 0 0 0 0 8m8 0a5.7 5.7 0 0 0 0-8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>游戏公告</div>
+    <i class="noticeEye" aria-hidden="true"></i>
     <div class="noticeFlight" aria-hidden="true"><i></i>SKYBREAK</div>
     <h2 id="noticeTitle">欢迎归队，驾驶员</h2>
   </div>
   <button id="skipNotice" type="button" aria-label="关闭公告" data-dismiss><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
   <div class="noticeContent">
     <div id="noticeMessage">
-      <p>我把一个白日梦，做成了《天穹断层》。</p>
-      <p>机甲交给你了。天穹之下，等你凯旋。</p>
+      <p>我把一个白日梦做成了《天穹断层》。</p>
+      <p>机甲交给你了。穿过这场雨，平安归航。</p>
     </div>
     <a id="credit" href="https://x.com/zy7023613480306" target="_blank" rel="noopener noreferrer" aria-label="本游戏由只意制作，访问 X 主页 @zy7023613480306">
       <div class="portrait"><img src="art/zhiyi.png?v=aa84be1ae621" alt="只意" width="76" height="76" draggable="false"></div>
@@ -1626,7 +1712,7 @@ html.still #home footer #themeKey .eq i{animation:none;transform:scaleY(.65)}
     <button id="enterBase" type="button" data-dismiss autofocus><span>进入基地</span><i data-i="dash"></i></button>
   </div>
 </dialog>
-<script>skyBoot.start("engine.js?v=ad95bd42cfaf",10226441)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
+<script>skyBoot.start("engine.js?v=ee489304b6ee",10227736)</script><template id="type-licenses">Copyright 2019 The Oxanium Project Authors (https://github.com/sevmeyer/oxanium)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
